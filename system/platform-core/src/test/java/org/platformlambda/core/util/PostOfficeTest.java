@@ -104,4 +104,16 @@ public class PostOfficeTest {
         }
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    public void routeSubstitution() throws TimeoutException, IOException, AppException {
+        int input = 111;
+        PostOffice po = PostOffice.getInstance();
+        // with route substitution in the application.properties, hello.test will route to hello.world
+        EventEnvelope response = po.request("hello.test", 500, input);
+        assertEquals(HashMap.class, response.getBody().getClass());
+        Map<String, Object> result = (Map<String, Object>) response.getBody();
+        assertEquals(input, result.get("body"));
+    }
+
 }
