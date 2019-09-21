@@ -34,9 +34,13 @@ public class MainApp implements EntryPoint {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public void start(String[] args) {
-
+        /*
+         * ServiceGateway will start first to load routing entries from rest.yaml
+         * and start async.http.response service.
+         *
+         * The main app can then connect to the cloud.
+         */
         Platform platform = Platform.getInstance();
         platform.connectToCloud();
 
