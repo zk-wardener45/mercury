@@ -38,7 +38,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Path("/hello")
-public class JaxRest {
+public class HelloWorld {
 
     private static AtomicInteger seq = new AtomicInteger(0);
 

@@ -32,7 +32,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeoutException;
 
 @Path("/hello")
-public class JaxRestPoJo {
+public class HelloPoJo {
 
     @GET
     @Path("/pojo/{id}")

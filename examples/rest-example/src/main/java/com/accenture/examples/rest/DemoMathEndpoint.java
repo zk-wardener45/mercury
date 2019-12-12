@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.concurrent.TimeoutException;
 
 @Path("/add")
-public class DemoMathRest {
+public class DemoMathEndpoint {
 
     @GET
     @Produces({MediaType.TEXT_PLAIN, MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML, MediaType.TEXT_HTML})

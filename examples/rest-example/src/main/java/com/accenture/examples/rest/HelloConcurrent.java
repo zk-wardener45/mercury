@@ -21,6 +21,7 @@ package com.accenture.examples.rest;
 import org.platformlambda.core.exception.AppException;
 import org.platformlambda.core.models.EventEnvelope;
 import org.platformlambda.core.system.PostOffice;
+import org.platformlambda.core.util.Utility;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.GET;
@@ -32,15 +33,14 @@ import java.io.IOException;
 import java.util.*;
 
 @Path("/hello")
-public class JaxRestConcurrent {
-
-    private static final String ZEROES = "0000";
+public class HelloConcurrent {
 
     @GET
     @Path("/concurrent")
     @Produces({MediaType.TEXT_PLAIN, MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON, MediaType.TEXT_HTML})
     public Map<String, Object> hello(@Context HttpServletRequest request) throws IOException, AppException {
 
+        Utility util = Utility.getInstance();
         PostOffice po = PostOffice.getInstance();
 
         Map<String, Object> forwardHeaders = new HashMap<>();
@@ -80,14 +80,9 @@ public class JaxRestConcurrent {
             singleResult.put("execution_time", evt.getExecutionTime());
             singleResult.put("round_trip", evt.getRoundTrip());
             n++;
-            results.put("result_"+zeroFill(n), singleResult);
+            results.put("result_"+util.zeroFill(n, 999), singleResult);
         }
         return results;
-    }
-
-    private String zeroFill(int n) {
-        String number = String.valueOf(n);
-        return number.length() >= ZEROES.length() ? number : ZEROES.substring(0, ZEROES.length() - number.length()) + number;
     }
 
 }
