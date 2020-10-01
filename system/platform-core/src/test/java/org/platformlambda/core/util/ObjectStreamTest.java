@@ -31,7 +31,6 @@ import org.junit.Assert;
 public class ObjectStreamTest {
 
     @Test
-    @SuppressWarnings("unchecked")
     public void readWrite() throws IOException {
 
         String messageOne = "hello world";
