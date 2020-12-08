@@ -20,7 +20,7 @@ package org.platformlambda.core.models;
 
 import java.util.Map;
 
-public interface LambdaFunction {
+public interface LambdaFunction extends TypedLambdaFunction<Object, Object> {
 
     Object handleEvent(Map<String, String> headers, Object body, int instance) throws Exception;
 }
