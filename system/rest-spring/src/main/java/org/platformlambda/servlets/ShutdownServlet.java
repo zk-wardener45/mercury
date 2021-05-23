@@ -52,17 +52,17 @@ public class ShutdownServlet extends HttpServlet {
             return;
         }
         PostOffice po = PostOffice.getInstance();
-        EventEnvelope event = new EventEnvelope();
+        EventEnvelope event = new EventEnvelope().setHeader(TYPE, SHUTDOWN);
         if (origin.equals(Platform.getInstance().getOrigin())) {
-            event.setTo(PostOffice.SHUTDOWN_SERVICE);
+            event.setTo(PostOffice.ACTUATOR_SERVICES);
         } else {
             if (!po.exists(origin)) {
                 response.sendError(400, origin+" is not reachable");
                 return;
             }
-            event.setTo(PostOffice.SHUTDOWN_SERVICE+"@"+origin);
+            event.setTo(PostOffice.ACTUATOR_SERVICES+"@"+origin);
         }
-        event.setHeader(TYPE, SHUTDOWN).setHeader(USER, System.getProperty("user.name"));
+        event.setHeader(USER, System.getProperty("user.name"));
         po.sendLater(event, new Date(System.currentTimeMillis() + GRACE_PERIOD));
         response.sendError(200, origin+" will be shutdown in "+GRACE_PERIOD+" ms");
     }
