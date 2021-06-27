@@ -7,8 +7,6 @@ import org.platformlambda.cloud.services.ServiceQuery;
 import org.platformlambda.cloud.services.ServiceRegistry;
 import org.platformlambda.core.annotations.CloudConnector;
 import org.platformlambda.core.models.CloudSetup;
-import org.platformlambda.core.models.EventEnvelope;
-import org.platformlambda.core.models.LambdaFunction;
 import org.platformlambda.core.system.Platform;
 import org.platformlambda.core.system.PostOffice;
 import org.platformlambda.core.system.PubSub;
@@ -19,16 +17,11 @@ import org.platformlambda.core.websocket.client.PersistentWsClient;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @CloudConnector(name="mock.cloud")
 public class MockCloud implements CloudSetup {
     private static final String CLOUD_CONNECTOR_HEALTH = "cloud.connector.health";
-    private static final String TYPE = ServiceDiscovery.TYPE;
-    private static final String INFO = "info";
-    private static final String HEALTH = "health";
 
     @Override
     public void initialize() {
