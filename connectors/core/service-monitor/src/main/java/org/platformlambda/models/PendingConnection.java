@@ -20,11 +20,24 @@ package org.platformlambda.models;
 
 public class PendingConnection {
 
-    public String route, txPath;
+    public enum PendingType {
+        CONNECTED, HANDSHAKE
+    }
+
+    public PendingType type;
+    public String origin, route, txPath;
     public long created = System.currentTimeMillis();
 
-    public PendingConnection(String route, String txPath) {
+    public PendingConnection(String origin, String route, String txPath) {
+        this.origin = origin;
         this.route = route;
         this.txPath = txPath;
+        this.type = PendingType.CONNECTED;
     }
+
+    public PendingConnection setType(PendingType type) {
+        this.type = type;
+        return this;
+    }
+
 }
