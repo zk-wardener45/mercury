@@ -22,5 +22,7 @@ import java.util.Map;
 
 public interface LambdaFunction extends TypedLambdaFunction<Object, Object> {
 
+    @Override
     Object handleEvent(Map<String, String> headers, Object body, int instance) throws Exception;
+
 }
