@@ -18,6 +18,8 @@
 
 package org.platformlambda.core.models;
 
+import org.platformlambda.core.util.Utility;
+
 import java.util.Date;
 
 public class FutureEvent {
@@ -30,6 +32,10 @@ public class FutureEvent {
         this.to = to;
         this.taskId = taskId;
         this.time = time;
+    }
+
+    public String getTime() {
+        return Utility.getInstance().date2str(time, true);
     }
 
 }
